@@ -158,10 +158,10 @@ jobs:
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::GitHub secret PLAY_SERVICE_ACCOUNT_JSON is not set; skipping Google Play Internal Testing upload."
+            echo "::notice::GitHub secret PLAY_SERVICE_ACCOUNT_JSON is not set; skipping Google Play Closed Testing upload."
           fi
 
-      - name: Upload to Google Play (Internal Testing)
+      - name: Upload to Google Play (Closed Testing)
         if: steps.play_credentials.outputs.configured == 'true'
         uses: r0adkll/upload-google-play@v1
         with:
@@ -169,7 +169,7 @@ jobs:
           packageName: com.arango.base
           releaseFiles: release-assets/Base-${{ env.TAG_NAME }}.aab
           releaseName: ${{ env.TAG_NAME }}
-          tracks: internal
+          tracks: ${{ vars.PLAY_TRACK || 'alpha' }}
           status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
           mappingFile: ${{ steps.release_assets.outputs.mapping_file }}
           debugSymbols: ${{ steps.release_assets.outputs.debug_symbols }}
