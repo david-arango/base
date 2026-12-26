@@ -412,21 +412,21 @@ class FinanceAppComposeTest {
         }
         composeTestRule.waitForIdle()
 
-        // Enter amount, lowercase multi-word title (auto-capitalized), and optional note
+        // Enter amount, lowercase multi-word title, and lowercase multi-word note (both auto-capitalized)
         composeTestRule.onNodeWithTag("display_amount_text").performTextInput("42.50")
         composeTestRule.onNodeWithTag("title_input_field").performTextInput("coffee run with friends")
-        composeTestRule.onNodeWithTag("note_input_field").performTextInput("Oat milk lattes")
+        composeTestRule.onNodeWithTag("note_input_field").performTextInput("oat milk lattes")
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithTag("title_input_field").assertTextContains("Coffee Run With Friends")
-        composeTestRule.onNodeWithTag("note_input_field").assertTextContains("Oat milk lattes")
+        composeTestRule.onNodeWithTag("note_input_field").assertTextContains("Oat Milk Lattes")
 
         composeTestRule.onNodeWithTag("save_transaction_button").performClick()
         composeTestRule.waitForIdle()
 
         assertEquals(42.50, savedAmount!!, 0.001)
         assertEquals("Coffee Run With Friends", savedTitle)
-        assertEquals("Oat milk lattes", savedNote)
+        assertEquals("Oat Milk Lattes", savedNote)
     }
 
     @Test
@@ -630,13 +630,15 @@ class FinanceAppComposeTest {
         composeTestRule.onNodeWithTag("delete_offset_btn_1").performClick()
         assertEquals(1L, deletedId)
 
-        // Add a new positive offset with note
+        // Add a new positive offset with lowercase note to verify auto-capitalization
         composeTestRule.onNodeWithTag("starting_balance_display").performTextInput("75.0")
-        composeTestRule.onNodeWithTag("offset_note_input").performTextInput("Gift money")
+        composeTestRule.onNodeWithTag("offset_note_input").performTextInput("gift money")
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("offset_note_input").assertTextContains("Gift Money")
         composeTestRule.onNodeWithTag("save_starting_balance_btn").performClick()
 
         assertEquals(75.0, addedAmount!!, 0.001)
-        assertEquals("Gift money", addedNote)
+        assertEquals("Gift Money", addedNote)
     }
 
     @Test
@@ -971,7 +973,7 @@ class FinanceAppComposeTest {
         composeTestRule.onNodeWithTag("btn_add_category").performClick()
         composeTestRule.waitForIdle()
 
-        composeTestRule.onNodeWithTag("category_name_input").performTextInput("Coffee & Bakery")
+        composeTestRule.onNodeWithTag("category_name_input").performTextInput("coffee & bakery")
         composeTestRule.waitForIdle()
         composeTestRule.onNodeWithTag("category_name_input").assertTextContains("Coffee & Bakery")
         composeTestRule.onNodeWithTag("category_target_input").performTextInput("65")

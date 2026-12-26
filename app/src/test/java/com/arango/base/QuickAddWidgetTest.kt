@@ -411,7 +411,7 @@ class QuickAddWidgetTest {
         // Enter amount, title, and note
         composeTestRule.onNodeWithTag("display_amount_text").performTextInput("45.00")
         composeTestRule.onNodeWithTag("title_input_field").performTextInput("Split dinner refund")
-        composeTestRule.onNodeWithTag("note_input_field").performTextInput("From Alex")
+        composeTestRule.onNodeWithTag("note_input_field").performTextInput("from alex for dinner")
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithText("Save Transaction (+$45.00)").assertIsDisplayed()
@@ -422,6 +422,6 @@ class QuickAddWidgetTest {
         assertEquals("Dining Out", savedCategory)
         assertEquals(45.00, savedAmount, 0.001)
         assertFalse(savedIsExpense)
-        assertEquals("From Alex", savedNote)
+        assertEquals("From Alex For Dinner", savedNote)
     }
 }

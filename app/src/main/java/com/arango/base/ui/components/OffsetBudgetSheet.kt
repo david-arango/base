@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -313,11 +314,13 @@ fun OffsetBudgetSheet(
             // Optional note
             OutlinedTextField(
                 value = note,
-                onValueChange = { if (it.length <= 60) note = it },
+                onValueChange = { if (it.length <= 60) note = capitalizeWords(it) },
                 label = { Text("Reason or Note (Optional)") },
                 placeholder = { Text("e.g. Starting balance, Bank discrepancy") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Words,
+                    keyboardType = KeyboardType.Text,
                     imeAction = ImeAction.Done
                 ),
                 keyboardActions = KeyboardActions(
