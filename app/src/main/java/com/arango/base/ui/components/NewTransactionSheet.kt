@@ -620,7 +620,7 @@ fun NewTransactionSheet(
 
                     TextField(
                         value = noteText,
-                        onValueChange = { noteText = it },
+                        onValueChange = { noteText = capitalizeWords(it) },
                         placeholder = {
                             Text(
                                 "Add a note (optional)...",
@@ -638,7 +638,7 @@ fun NewTransactionSheet(
                         ),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Sentences,
+                            capitalization = KeyboardCapitalization.Words,
                             keyboardType = KeyboardType.Text,
                             imeAction = ImeAction.Done
                         ),
