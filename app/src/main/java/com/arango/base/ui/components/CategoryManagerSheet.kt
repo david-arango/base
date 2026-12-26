@@ -64,6 +64,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -544,19 +545,25 @@ fun CategoryEditorContent(
         OutlinedTextField(
             value = name,
             onValueChange = { newName ->
-                name = newName
+                val capitalized = capitalizeWords(newName)
+                name = capitalized
                 if (!hasManuallyPickedIcon) {
-                    CategoryVisuals.findMatchingIconKey(newName)?.let { matchedKey ->
+                    CategoryVisuals.findMatchingIconKey(capitalized)?.let { matchedKey ->
                         selectedIconKey = matchedKey
                     }
                 }
                 if (!hasManuallyPickedColor) {
-                    selectedColor = CategoryVisuals.findMatchingColor(newName, selectedIconKey)
+                    selectedColor = CategoryVisuals.findMatchingColor(capitalized, selectedIconKey)
                 }
             },
             label = { Text("Category Name") },
             placeholder = { Text("e.g. Subscriptions") },
             singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Words,
+                keyboardType = KeyboardType.Text,
+                imeAction = ImeAction.Next
+            ),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedTextColor = MaterialTheme.colorScheme.onSurface,
                 unfocusedTextColor = MaterialTheme.colorScheme.onSurface,

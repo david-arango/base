@@ -408,19 +408,20 @@ class QuickAddWidgetTest {
         composeTestRule.onNodeWithTag("toggle_income_tab").performClick()
         // Select Dining Out chip
         composeTestRule.onNodeWithTag("cat_chip_dining").performClick()
-        // Enter amount and note
+        // Enter amount, title, and note
         composeTestRule.onNodeWithTag("display_amount_text").performTextInput("45.00")
-        composeTestRule.onNodeWithTag("note_input_field").performTextInput("Split dinner refund")
+        composeTestRule.onNodeWithTag("title_input_field").performTextInput("Split dinner refund")
+        composeTestRule.onNodeWithTag("note_input_field").performTextInput("from alex for dinner")
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithText("Save Transaction (+$45.00)").assertIsDisplayed()
         composeTestRule.onNodeWithTag("save_transaction_button").performClick()
         composeTestRule.waitForIdle()
 
-        assertEquals("Split dinner refund", savedTitle)
+        assertEquals("Split Dinner Refund", savedTitle)
         assertEquals("Dining Out", savedCategory)
         assertEquals(45.00, savedAmount, 0.001)
         assertFalse(savedIsExpense)
-        assertEquals("Split dinner refund", savedNote)
+        assertEquals("From Alex For Dinner", savedNote)
     }
 }
